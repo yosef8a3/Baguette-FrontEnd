@@ -1,0 +1,28 @@
+<div class="recipes-wrapper" *ngIf="!loading; else loadingTpl">
+  <h1>📑 دستور پخت محصولات</h1>
+  <div *ngFor="let r of recipes" class="recipe-card">
+    <h2>{{ r.productName }}</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>ماده اولیه</th>
+          <th>مقدار</th>
+          <th>واحد</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let ing of r.ingredients">
+          <td>{{ ing.name }}</td>
+          <td>{{ ing.quantity }}</td>
+          <td>{{ ing.unit }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<ng-template #loadingTpl>
+  <p>در حال بارگذاری...</p>
+</ng-template>
+
+<div *ngIf="error" class="error">{{ error }}</div>

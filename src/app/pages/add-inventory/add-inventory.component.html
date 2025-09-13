@@ -1,0 +1,29 @@
+<div class="add-inventory-wrapper">
+  <h1>➕ افزودن ماده اولیه</h1>
+
+  <form (ngSubmit)="onSubmit()" #inventoryForm="ngForm" class="inventory-form">
+    <div class="form-group">
+      <label for="name">نام ماده</label>
+      <input id="name" type="text" name="name" [(ngModel)]="name" required />
+    </div>
+
+    <div class="form-group">
+      <label for="quantity">مقدار</label>
+      <input id="quantity" type="number" name="quantity" [(ngModel)]="quantity" required />
+    </div>
+
+    <div class="form-group">
+      <label for="unit">واحد</label>
+      <input id="unit" type="text" name="unit" [(ngModel)]="unit" required />
+    </div>
+
+    <div class="form-group">
+      <label for="threshold">حداقل موجودی</label>
+      <input id="threshold" type="number" name="threshold" [(ngModel)]="threshold" required />
+    </div>
+
+    <button type="submit" [disabled]="!inventoryForm.valid" class="btn-save">
+      ذخیره
+    </button>
+  </form>
+</div>

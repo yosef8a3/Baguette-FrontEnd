@@ -1,0 +1,80 @@
+.dashboard-wrapper {
+  padding: 2rem;
+  font-family: 'Vazirmatn', sans-serif;
+
+  .title {
+    font-size: 2rem;
+    font-weight: bold;
+    margin-bottom: 2rem;
+    color: #264653;
+  }
+
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+
+    .card {
+      background: #fff;
+      padding: 1.5rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      text-align: center;
+
+      h3 {
+        margin: 0;
+        font-size: 1.1rem;
+        color: #555;
+      }
+
+      p {
+        margin: 1rem 0 0;
+        font-size: 1.5rem;
+        font-weight: bold;
+        color: #e76f51;
+      }
+    }
+  }
+
+  .low-inventory {
+    background: #fff;
+    padding: 1.5rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+
+    h2 {
+      margin-top: 0;
+      margin-bottom: 1rem;
+      color: #2a9d8f;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+
+      th, td {
+        padding: 0.75rem;
+        border-bottom: 1px solid #eee;
+        text-align: left;
+      }
+
+      th {
+        background: #f4f4f4;
+        font-weight: bold;
+      }
+    }
+  }
+
+  .loading {
+    font-size: 1.2rem;
+    text-align: center;
+  }
+
+  .error {
+    margin-top: 1rem;
+    color: red;
+    font-weight: bold;
+    text-align: center;
+  }
+}

@@ -1,0 +1,30 @@
+.my-orders-wrapper {
+  padding: 2rem;
+
+  h1 {
+    color: #264653;
+    margin-bottom: 1rem;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+
+    th, td {
+      padding: 0.75rem;
+      border-bottom: 1px solid #eee;
+    }
+
+    th {
+      background: #f4f4f4;
+    }
+  }
+
+  .error {
+    margin-top: 1rem;
+    color: red;
+  }
+}

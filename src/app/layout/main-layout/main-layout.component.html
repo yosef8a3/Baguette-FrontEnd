@@ -1,0 +1,35 @@
+<div class="layout">
+  <!-- Header -->
+  <header class="header">
+    <h1>Baguette Panel 🥖</h1>
+    <button (click)="logout()">خروج</button>
+  </header>
+
+  <div class="content">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <nav>
+        <ul>
+          <li><a routerLink="/dashboard" routerLinkActive="active">داشبورد</a></li>
+          <li><a routerLink="/customers" routerLinkActive="active">مشتریان</a></li>
+          <li><a routerLink="/inventory" routerLinkActive="active">انبار</a></li>
+          <li><a routerLink="/products" routerLinkActive="active">محصولات</a></li>
+          <li><a routerLink="/recipes" routerLinkActive="active">دستور پخت</a></li>
+          <li><a routerLink="/orders" routerLinkActive="active">سفارش‌ها</a></li>
+          <li><a routerLink="/my-orders" routerLinkActive="active">سفارش‌های من</a></li>
+          <li><a routerLink="/reports/sales" routerLinkActive="active">گزارش فروش</a></li>
+          <li><a routerLink="/reports/customers" routerLinkActive="active">گزارش مشتریان</a></li>
+          <li><a routerLink="/reports/inventory" routerLinkActive="active">گزارش انبار</a></li>
+          <li><a routerLink="/notifications/inventory" routerLinkActive="active">هشدار انبار</a></li>
+          <li><a routerLink="/notifications/customers" routerLinkActive="active">هشدار مشتریان</a></li>
+          <li><a routerLink="/audit-logs" routerLinkActive="active">تاریخچه عملیات</a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main">
+      <router-outlet></router-outlet>
+    </main>
+  </div>
+</div>

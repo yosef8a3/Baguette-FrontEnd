@@ -1,0 +1,33 @@
+<div class="orders-wrapper" *ngIf="!loading; else loadingTpl">
+  <h1>🛒 سفارش‌ها (مدیر)</h1>
+  <table *ngIf="orders.length; else noData">
+    <thead>
+      <tr>
+        <th>کد</th>
+        <th>مشتری</th>
+        <th>وضعیت</th>
+        <th>پرداخت</th>
+        <th>مجموع</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let o of orders">
+        <td>{{ o.id }}</td>
+        <td>{{ o.customerName }}</td>
+        <td>{{ o.status }}</td>
+        <td>{{ o.paymentStatus }}</td>
+        <td>{{ o.total | currency:'IRR' }}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<ng-template #loadingTpl>
+  <p>در حال بارگذاری...</p>
+</ng-template>
+
+<ng-template #noData>
+  <p>هیچ سفارشی وجود ندارد ❌</p>
+</ng-template>
+
+<div *ngIf="error" class="error">{{ error }}</div>

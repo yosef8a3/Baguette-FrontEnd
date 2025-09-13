@@ -1,0 +1,18 @@
+<div class="alerts-wrapper" *ngIf="!loading; else loadingTpl">
+  <h1>👥 هشدارهای مشتریان</h1>
+  <ul *ngIf="alerts.length; else noAlerts">
+    <li *ngFor="let a of alerts">
+      ⚠️ {{ a.customerName }} — {{ a.type }}: {{ a.message }}
+    </li>
+  </ul>
+</div>
+
+<ng-template #loadingTpl>
+  <p>در حال بارگذاری...</p>
+</ng-template>
+
+<ng-template #noAlerts>
+  <p>هیچ هشداری وجود ندارد ✅</p>
+</ng-template>
+
+<div *ngIf="error" class="error">{{ error }}</div>

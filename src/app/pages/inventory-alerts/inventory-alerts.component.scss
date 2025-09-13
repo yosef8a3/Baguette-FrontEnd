@@ -1,0 +1,25 @@
+.alerts-wrapper {
+  padding: 2rem;
+
+  h1 {
+    margin-bottom: 1rem;
+    color: #e76f51;
+  }
+
+  ul {
+    list-style: none;
+    padding: 0;
+
+    li {
+      padding: 0.75rem;
+      margin-bottom: 0.5rem;
+      background: #ffe5e0;
+      border-radius: 8px;
+    }
+  }
+
+  .error {
+    margin-top: 1rem;
+    color: red;
+  }
+}

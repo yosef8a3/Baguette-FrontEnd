@@ -1,0 +1,63 @@
+.add-customer-wrapper {
+  padding: 2rem;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  max-width: 500px;
+  margin: 2rem auto;
+  font-family: 'Vazirmatn', sans-serif;
+
+  h1 {
+    margin-bottom: 2rem;
+    color: #264653;
+    text-align: center;
+  }
+
+  .customer-form {
+    .form-group {
+      margin-bottom: 1.5rem;
+
+      label {
+        display: block;
+        margin-bottom: 0.5rem;
+        color: #444;
+      }
+
+      input {
+        width: 100%;
+        padding: 0.75rem;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        font-size: 1rem;
+        outline: none;
+
+        &:focus {
+          border-color: #2a9d8f;
+          box-shadow: 0 0 0 2px rgba(42, 157, 143, 0.2);
+        }
+      }
+    }
+
+    .btn-save {
+      width: 100%;
+      padding: 0.9rem;
+      font-size: 1rem;
+      font-weight: bold;
+      border: none;
+      border-radius: 8px;
+      color: #fff;
+      background: #2a9d8f;
+      cursor: pointer;
+      transition: background 0.2s ease;
+
+      &:hover {
+        background: #21867a;
+      }
+
+      &:disabled {
+        background: #ccc;
+        cursor: not-allowed;
+      }
+    }
+  }
+}

@@ -1,0 +1,52 @@
+<div class="dashboard-wrapper" *ngIf="!loading && report; else loadingTpl">
+  <h1 class="title">📊 داشبورد کارگاه</h1>
+
+  <div class="cards">
+    <div class="card">
+      <h3>سفارش‌های امروز</h3>
+      <p>{{ report.todayOrders }}</p>
+    </div>
+
+    <div class="card">
+      <h3>درآمد امروز</h3>
+      <p>{{ report.todayRevenue | currency:'IRR':'symbol-narrow' }}</p>
+    </div>
+
+    <div class="card">
+      <h3>سفارش‌های پرداخت‌نشده</h3>
+      <p>{{ report.unpaidOrders }}</p>
+    </div>
+
+    <div class="card">
+      <h3>سفارش‌های معوق</h3>
+      <p>{{ report.overdueOrders }}</p>
+    </div>
+  </div>
+
+  <div class="low-inventory">
+    <h2>📦 مواد اولیه بحرانی</h2>
+    <table *ngIf="report?.lowInventory?.length; else noLow">
+      <thead>
+        <tr>
+          <th>نام</th>
+          <th>موجودی</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let item of report?.lowInventory">
+          <td>{{ item.name }}</td>
+          <td>{{ item.quantity }} {{ item.unit }}</td>
+        </tr>
+      </tbody>
+    </table>
+    <ng-template #noLow>
+      <p>همه مواد اولیه کافی هستند ✅</p>
+    </ng-template>
+  </div>
+</div>
+
+<ng-template #loadingTpl>
+  <p class="loading">در حال بارگذاری...</p>
+</ng-template>
+
+<div *ngIf="error" class="error">{{ error }}</div>

@@ -1,0 +1,24 @@
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { HttpClientTestingModule } from '@angular/common/http/testing';
+
+import { SalesReportComponent } from './sales-report.component';
+
+describe('SalesReportComponent', () => {
+  let component: SalesReportComponent;
+  let fixture: ComponentFixture<SalesReportComponent>;
+
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      declarations: [SalesReportComponent],
+      imports: [HttpClientTestingModule]
+    }).compileComponents();
+
+    fixture = TestBed.createComponent(SalesReportComponent);
+    component = fixture.componentInstance;
+    fixture.detectChanges();
+  });
+
+  it('should create', () => {
+    expect(component).toBeTruthy();
+  });
+});

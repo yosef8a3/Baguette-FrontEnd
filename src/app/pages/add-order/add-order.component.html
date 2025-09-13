@@ -1,0 +1,19 @@
+<div class="add-order-wrapper">
+  <h1>➕ ثبت سفارش جدید</h1>
+
+  <form (ngSubmit)="onSubmit()" #orderForm="ngForm" class="order-form">
+    <div class="form-group">
+      <label for="productId">کد محصول</label>
+      <input id="productId" type="text" name="productId" [(ngModel)]="productId" required />
+    </div>
+
+    <div class="form-group">
+      <label for="quantity">تعداد</label>
+      <input id="quantity" type="number" name="quantity" [(ngModel)]="quantity" min="1" required />
+    </div>
+
+    <button type="submit" [disabled]="!orderForm.valid" class="btn-save">
+      ثبت
+    </button>
+  </form>
+</div>

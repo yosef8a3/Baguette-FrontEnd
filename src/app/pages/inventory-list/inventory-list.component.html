@@ -1,0 +1,32 @@
+<div class="inventory-wrapper" *ngIf="!loading; else loadingTpl">
+  <h1>📦 موجودی انبار</h1>
+
+  <table *ngIf="items.length; else noData">
+    <thead>
+      <tr>
+        <th>نام</th>
+        <th>مقدار</th>
+        <th>واحد</th>
+        <th>حداقل</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let item of items" [class.low]="item.quantity <= item.threshold">
+        <td>{{ item.name }}</td>
+        <td>{{ item.quantity }}</td>
+        <td>{{ item.unit }}</td>
+        <td>{{ item.threshold }}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<ng-template #loadingTpl>
+  <p>در حال بارگذاری...</p>
+</ng-template>
+
+<ng-template #noData>
+  <p>هیچ ماده اولیه‌ای ثبت نشده ❌</p>
+</ng-template>
+
+<div *ngIf="error" class="error">{{ error }}</div>
