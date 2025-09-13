@@ -15,7 +15,8 @@
     <tbody>
       <tr *ngFor="let c of customers">
         <td>{{ c.name }}</td>
-        <td>{{ c.creditLimit | currency:'IRR' }}</td>
+        <td>{{ c.phoneNumber }}</td>
+        <td>{{ c.limit | currency:'IRR' }}</td>
         <td>{{ c.dueDate | date }}</td>
         <td>{{ c.balance | currency:'IRR' }}</td>
         <td><button (click)="viewDetails(c.id)">مشاهده</button></td>

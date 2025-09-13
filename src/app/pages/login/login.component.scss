@@ -5,6 +5,7 @@
   min-height: 100vh;
   background: linear-gradient(135deg, #f6d365 0%, #fda085 100%);
   font-family: 'Vazirmatn', sans-serif;
+  padding: 1rem;
 }
 
 .login-card {
@@ -15,6 +16,7 @@
   width: 100%;
   max-width: 400px;
   text-align: center;
+  animation: fadeInUp 0.6s ease-out;
 
   .title {
     margin: 0;
@@ -55,6 +57,19 @@
           box-shadow: 0 0 0 2px rgba(231, 111, 81, 0.2);
         }
       }
+
+      .error {
+        margin-top: 0.3rem;
+        font-size: 0.8rem;
+        color: #e63946;
+      }
+    }
+
+    .error-message {
+      margin-bottom: 1rem;
+      font-size: 0.9rem;
+      color: #e63946;
+      text-align: center;
     }
 
     .btn-login {
@@ -76,6 +91,36 @@
       &:disabled {
         background: #ccc;
         cursor: not-allowed;
+      }
+    }
+  }
+}
+
+/* افکت ورود کارت */
+@keyframes fadeInUp {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* ریسپانسیو موبایل */
+@media (max-width: 480px) {
+  .login-card {
+    padding: 1.5rem;
+    .title {
+      font-size: 1.6rem;
+    }
+    .subtitle {
+      font-size: 1rem;
+    }
+    .login-form {
+      .btn-login {
+        font-size: 0.95rem;
       }
     }
   }

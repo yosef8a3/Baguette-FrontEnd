@@ -1,6 +1,6 @@
 <div class="details-wrapper" *ngIf="!loading && customer; else loadingTpl">
   <h1>👤 {{ customer.name }}</h1>
-  <p><strong>سقف اعتبار:</strong> {{ customer.creditLimit | currency:'IRR' }}</p>
+  <p><strong>سقف اعتبار:</strong> {{ customer.Limit | currency:'IRR' }}</p>
   <p><strong>سررسید:</strong> {{ customer.dueDate | date }}</p>
   <p><strong>بدهی:</strong> {{ customer.balance | currency:'IRR' }}</p>
 

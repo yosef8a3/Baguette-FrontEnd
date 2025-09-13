@@ -10,7 +10,8 @@ import { environment } from '../../../environments/environment';
 })
 export class AddCustomerComponent {
   name = '';
-  creditLimit = 0;
+  PhoneNumber = '';
+  Limit = 0;
   dueDate = '';
 
   constructor(private http: HttpClient, private router: Router) {}
@@ -18,7 +19,8 @@ export class AddCustomerComponent {
   onSubmit() {
     const body = {
       name: this.name,
-      creditLimit: this.creditLimit,
+      phoneNumber: this.PhoneNumber,
+      Limit: this.Limit,
       dueDate: this.dueDate
     };
 

@@ -3,7 +3,9 @@
     <h1 class="title">🥖 Baguette</h1>
     <h2 class="subtitle">پنل مدیریت کارگاه</h2>
 
-    <form (ngSubmit)="onSubmit()" #loginForm="ngForm" class="login-form">
+    <form (ngSubmit)="onSubmit()" #loginForm="ngForm" class="login-form" novalidate>
+      
+      <!-- نام کاربری -->
       <div class="form-group">
         <label for="username">نام کاربری</label>
         <input
@@ -11,11 +13,16 @@
           type="text"
           name="username"
           [(ngModel)]="username"
+          #usernameCtrl="ngModel"
           required
           placeholder="نام کاربری خود را وارد کنید"
         />
+        <div class="error" *ngIf="usernameCtrl.invalid && usernameCtrl.touched">
+          نام کاربری الزامی است
+        </div>
       </div>
 
+      <!-- رمز عبور -->
       <div class="form-group">
         <label for="password">رمز عبور</label>
         <input
@@ -23,11 +30,21 @@
           type="password"
           name="password"
           [(ngModel)]="password"
+          #passwordCtrl="ngModel"
           required
           placeholder="••••••••"
         />
+        <div class="error" *ngIf="passwordCtrl.invalid && passwordCtrl.touched">
+          رمز عبور الزامی است
+        </div>
       </div>
 
+      <!-- پیام خطا عمومی -->
+      <div class="error-message" *ngIf="error">
+        {{ error }}
+      </div>
+
+      <!-- دکمه ورود -->
       <button type="submit" [disabled]="!loginForm.valid" class="btn-login">
         ورود
       </button>

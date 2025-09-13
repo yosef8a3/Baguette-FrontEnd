@@ -15,12 +15,24 @@
     </div>
 
     <div class="form-group">
-      <label for="creditLimit">سقف اعتبار</label>
+      <label for="phoneNumber">تلفن همراه</label>
       <input
-        id="creditLimit"
+        id="phoneNumber"
+        type="text"
+        name="phoneNumber"
+        [(ngModel)]="PhoneNumber"
+        required
+        placeholder="تلفن همراه مشتری را وارد کنید"
+      />
+    </div>
+
+    <div class="form-group">
+      <label for="Limit">سقف اعتبار</label>
+      <input
+        id="Limit"
         type="number"
-        name="creditLimit"
-        [(ngModel)]="creditLimit"
+        name="tLimit"
+        [(ngModel)]="Limit"
         required
         placeholder="مثال: 5000000"
       />

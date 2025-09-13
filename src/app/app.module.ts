@@ -1,6 +1,6 @@
 import { NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
-import { HttpClientModule } from '@angular/common/http';
+import { HttpClientModule, HTTP_INTERCEPTORS } from '@angular/common/http';
 import { FormsModule } from '@angular/forms';
 
 import { AppRoutingModule } from './app-routing.module';
@@ -42,6 +42,8 @@ import { CustomerAlertsComponent } from './pages/customer-alerts/customer-alerts
 import { AuditLogsComponent } from './pages/audit-logs/audit-logs.component';
 import { MainLayoutComponent } from './layout/main-layout/main-layout.component';
 
+import { AuthInterceptor } from './core/auth.interceptor';
+
 @NgModule({
   declarations: [
     AppComponent,
@@ -64,7 +66,7 @@ import { MainLayoutComponent } from './layout/main-layout/main-layout.component'
     InventoryAlertsComponent,
     CustomerAlertsComponent,
     AuditLogsComponent,
-    MainLayoutComponent
+    MainLayoutComponent,
   ],
   imports: [
     BrowserModule,
@@ -72,7 +74,9 @@ import { MainLayoutComponent } from './layout/main-layout/main-layout.component'
     HttpClientModule,
     FormsModule
   ],
-  providers: [],
+  providers: [
+    { provide: HTTP_INTERCEPTORS, useClass: AuthInterceptor, multi: true }
+  ],
   bootstrap: [AppComponent]
 })
 export class AppModule {}

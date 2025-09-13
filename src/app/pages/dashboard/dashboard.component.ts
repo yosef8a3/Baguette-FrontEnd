@@ -3,11 +3,19 @@ import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { environment } from '../../../environments/environment';
 
 interface DashboardReport {
-  todayOrders: number;
-  todayRevenue: number;
+  ordersToday: number;
+  revenueToday: number;
   unpaidOrders: number;
   overdueOrders: number;
-  lowInventory: { name: string; quantity: number; unit: string }[];
+  lowStockItems: string[];
+}
+
+interface DashboardResponse {
+  messages: string[];
+  result: {
+    label: string;
+    data: DashboardReport;
+  };
 }
 
 @Component({
@@ -17,8 +25,8 @@ interface DashboardReport {
 })
 export class DashboardComponent implements OnInit {
   report?: DashboardReport;
-  loading: boolean = true;
-  error: string = '';
+  loading = true;
+  error = '';
 
   constructor(private http: HttpClient) {}
 
@@ -26,10 +34,10 @@ export class DashboardComponent implements OnInit {
     const token = localStorage.getItem('token');
     const headers = new HttpHeaders().set('Authorization', `Bearer ${token}`);
 
-    this.http.get<DashboardReport>(`${environment.apiUrl}/dashboard`, { headers })
+    this.http.get<DashboardResponse>(`${environment.apiUrl}/dashboard`, { headers })
       .subscribe({
         next: (res) => {
-          this.report = res;
+          this.report = res.result.data;  // 👈 داده واقعی داخل result.data هست
           this.loading = false;
         },
         error: () => {

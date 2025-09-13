@@ -4,12 +4,12 @@
   <div class="cards">
     <div class="card">
       <h3>سفارش‌های امروز</h3>
-      <p>{{ report.todayOrders }}</p>
+      <p>{{ report.ordersToday }}</p>
     </div>
 
     <div class="card">
-      <h3>درآمد امروز</h3>
-      <p>{{ report.todayRevenue | currency:'IRR':'symbol-narrow' }}</p>
+      <h3>فروش امروز</h3>
+      <p>{{ report.revenueToday | currency:'تومان':'symbol-narrow' }}</p>
     </div>
 
     <div class="card">
@@ -25,17 +25,15 @@
 
   <div class="low-inventory">
     <h2>📦 مواد اولیه بحرانی</h2>
-    <table *ngIf="report?.lowInventory?.length; else noLow">
+    <table *ngIf="report.lowStockItems?.length; else noLow">
       <thead>
         <tr>
-          <th>نام</th>
-          <th>موجودی</th>
+          <th>نام و موجودی</th>
         </tr>
       </thead>
       <tbody>
-        <tr *ngFor="let item of report?.lowInventory">
-          <td>{{ item.name }}</td>
-          <td>{{ item.quantity }} {{ item.unit }}</td>
+        <tr *ngFor="let item of report.lowStockItems">
+          <td>{{ item }}</td>
         </tr>
       </tbody>
     </table>

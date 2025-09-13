@@ -13,7 +13,8 @@ interface Order {
 interface Customer {
   id: string;
   name: string;
-  creditLimit: number;
+  PhoneNumber: string;
+  Limit: number;
   dueDate: string;
   balance: number;
   orders: Order[];

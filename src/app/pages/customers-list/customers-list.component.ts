@@ -6,7 +6,8 @@ import { Router } from '@angular/router';
 interface Customer {
   id: string;
   name: string;
-  creditLimit: number;
+  phoneNumber: string;
+  limit: number;
   dueDate: string;
   balance: number;
 }
